@@ -78,7 +78,7 @@ external URLs.
 
 `DocSignSign.page` has no `action` attribute and its constructor is read-only (Visualforce also forbids DML there).
 The "Document Viewed" event (recipient/envelope status, Viewed date, audit entry) is recorded by `recordView()`,
-called once through an `apex:actionFunction` postback after the page has rendered, so it is covered by the
+called once through an `apex:actionFunction` postback after the page has fully loaded (`window` `load` event), so it is covered by the
 Visualforce view-state CSRF protection. It still requires the signing token and, when set, a verified access code.
 Side benefit: email link scanners that only fetch the URL do not mark a document as viewed.
 The brand colour is validated server-side as a hex colour and set with `JSENCODE` from a script, not merged into the

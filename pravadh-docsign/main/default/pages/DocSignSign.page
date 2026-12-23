@@ -164,7 +164,11 @@ input.code { font-size: 20px; letter-spacing: .2em; text-align: center; padding:
 
     <apex:actionFunction name="dsRecordView" action="{!recordView}" reRender="dsViewPing"/>
     <apex:outputPanel id="dsViewPing"/>
-    <apex:outputPanel layout="none" rendered="{!NOT(viewLogged)}"><script>dsRecordView();</script></apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!NOT(viewLogged)}"><script>
+      /* Wait for the whole page: the form's view state fields come after this point. Posting before they
+         exist makes Salesforce rebuild the controller from a URL without ?t=, which loses the signing token. */
+      window.addEventListener('load', function () { dsRecordView(); });
+    </script></apex:outputPanel>
     <apex:inputHidden value="{!payloadJson}" id="payload"/>
     <apex:commandButton action="{!submit}" value="Submit" id="submitBtn" style="display:none"/>
     <script>
