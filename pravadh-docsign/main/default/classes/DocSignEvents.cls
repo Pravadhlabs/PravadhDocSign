@@ -20,8 +20,21 @@ public without sharing class DocSignEvents {
                 )
             );
         }
-        if (!evs.isEmpty()) {
-            EventBus.publish(evs);
+        if (evs.isEmpty()) {
+            return;
+        }
+        List<Database.SaveResult> results = EventBus.publish(evs);
+        // EventBus.publish never throws. If the bus refuses an event (for example the Site guest user
+        // has no Create access to the event), run the follow-up work directly so routing never stalls.
+        List<Id> failed = new List<Id>();
+        for (Integer i = 0; i < results.size(); i++) {
+            if (!results[i].isSuccess()) {
+                System.debug(LoggingLevel.WARN, 'DocSign event ' + eventType + ' not published: ' + results[i].getErrors());
+                failed.add(Id.valueOf(evs[i].Envelope_Id__c));
+            }
+        }
+        if (!failed.isEmpty() && DocSignEventHandler.INTERNAL_TYPES.contains(eventType)) {
+            DocSignEventHandler.runAsync(new Map<String, List<Id>>{ eventType => failed });
         }
     }
 

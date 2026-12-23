@@ -24,6 +24,8 @@ Install links use `https://login.salesforce.com/packaging/installPackage.apexp?p
 
 * **Open source.** Pravadh DocSign is now published under the MIT licence (first published under Apache 2.0 on 15 Oct 2026, relicensed to MIT on 25 Oct 2026), with the package source, the template-editor and PDF-engine sources, the website and the security-review evidence in one repository.
 * **Install notice.** A post-install script (`DocSignInstallHandler`) emails the installer's contact details and the org's company details to inquire@pravadhlabs.com on each managed-package install or upgrade. Disclosed in the README and the install guide; source deploys don't send it.
+* **Fix: signing links failed with "This link can't be used".** The signing page recorded "Viewed" with a postback that fired before the form's view state existed, so Salesforce rebuilt the page without the signing token; the signer's next click (Finish or Decline) then failed, and envelopes never moved to Viewed. The postback now waits for the page to finish loading.
+* **Fix: the next signer never got their email.** After a signer finished on the public signing site, the routing event was published as the Site guest user, which had no Create access to the internal DocSign Envelope Event, so the publish failed silently and routing stopped. The Pravadh DocSign Signing Guest permission set now grants Create on that event, and if a publish is ever refused DocSign now queues the follow-up work (next-signer emails, decline notices, finalization) directly instead of dropping it.
 * Visual editor: Date/Time fields now default to the `datetime` filter (the `date` filter dropped the time), percent fields to `percent`, checkboxes to `yesno`, and text fields offer Title Case.
 
 ## 1.0.0 (released)

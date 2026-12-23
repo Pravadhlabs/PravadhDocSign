@@ -8,9 +8,18 @@
         <apexClass>DocSignSigningController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <description>Assign to the Salesforce Site guest user that hosts the Pravadh DocSign signing page. Grants page and controller access only (no object access).</description>
+    <description>Assign to the Salesforce Site guest user that hosts the Pravadh DocSign signing page. Grants page and controller access, plus Create on the internal DocSign Envelope Event so signing can advance routing (no record access).</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Pravadh DocSign Signing Guest</label>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>false</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>DocSign_Envelope_Event__e</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
     <pageAccesses>
         <apexPage>DocSignPageImage</apexPage>
         <enabled>true</enabled>
