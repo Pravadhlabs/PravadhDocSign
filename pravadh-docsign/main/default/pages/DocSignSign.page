@@ -105,14 +105,14 @@ input.code { font-size: 20px; letter-spacing: .2em; text-align: center; padding:
       <h1><apex:outputPanel rendered="{!state == 'done'}">You&#8217;re all set</apex:outputPanel><apex:outputPanel rendered="{!state != 'done'}">You have already signed</apex:outputPanel></h1>
       <p>Thank you<apex:outputText value="{!IF(ISBLANK(recipientName), '', ', ' + recipientName)}"/>. Your signature on <b><apex:outputText value="{!title}"/></b> has been recorded.</p>
       <p class="muted">When all parties have signed, you'll receive the completed document and its Certificate of Completion by email.</p>
-      <p class="muted">Envelope <apex:outputText value="{!envelopeNumber}"/></p>
+      <p class="muted">Envelope<apex:outputText value="{!' ' & envelopeNumber}"/></p>
     </div>
   </apex:outputPanel>
   <apex:outputPanel layout="block" rendered="{!state == 'declined'}">
     <div class="card center">
       <div class="icon info">&#8212;</div>
       <h1>You declined to sign</h1>
-      <p>We've let <apex:outputText value="{!senderName}"/> know. No further action is needed.</p>
+      <p>We've let<apex:outputText value="{!' ' & senderName}"/> know. No further action is needed.</p>
     </div>
   </apex:outputPanel>
 
@@ -120,17 +120,17 @@ input.code { font-size: 20px; letter-spacing: .2em; text-align: center; padding:
   <apex:outputPanel layout="block" rendered="{!state == 'sign'}">
     <div class="layout">
       <div class="doc">
-        <div class="doc-head"><span><b><apex:outputText value="{!title}"/></b></span><span>Envelope <apex:outputText value="{!envelopeNumber}"/></span></div>
+        <div class="doc-head"><span><b><apex:outputText value="{!title}"/></b></span><span>Envelope<apex:outputText value="{!' ' & envelopeNumber}"/></span></div>
         <iframe id="docframe" class="docframe" sandbox="allow-same-origin" title="Document to sign"></iframe>
       </div>
       <div class="panel card">
         <apex:outputPanel layout="block" styleClass="alert" rendered="{!NOT(ISBLANK(message))}"><apex:outputText value="{!message}"/></apex:outputPanel>
-        <h2>Hi <apex:outputText value="{!recipientName}"/></h2>
+        <h2>Hi<apex:outputText value="{!' ' & recipientName}"/></h2>
         <div class="muted"><apex:outputText value="{!senderName}"/> sent you this document to review and sign.<apex:outputText value="{!IF(ISBLANK(expiresOn), '', ' Please sign by ' + expiresOn + '.')}"/></div>
         <apex:outputPanel layout="block" styleClass="msg" rendered="{!NOT(ISBLANK(emailMessage))}"><apex:outputText value="{!emailMessage}"/></apex:outputPanel>
         <div class="legend">
           <div><span class="sw" style="background:#fff4c2;border:2px solid var(--brand)"></span><b>Your fields</b> are highlighted in the document.</div>
-          <apex:outputPanel layout="block" rendered="{!NOT(ISBLANK(othersText))}"><span class="sw" style="background:#eef1f5;border:1px solid #c9d1da"></span>Greyed fields are for <apex:outputText value="{!othersText}"/>. You can't change them.</apex:outputPanel>
+          <apex:outputPanel layout="block" rendered="{!NOT(ISBLANK(othersText))}"><span class="sw" style="background:#eef1f5;border:1px solid #c9d1da"></span>Greyed fields are for<apex:outputText value="{!' ' & othersText}"/>. You can't change them.</apex:outputPanel>
         </div>
         <div class="progress"><div id="bar"></div></div>
         <div class="muted" id="progressText"></div>
@@ -156,7 +156,7 @@ input.code { font-size: 20px; letter-spacing: .2em; text-align: center; padding:
     <div class="modal-bg" id="declineModal" role="dialog" aria-modal="true" aria-labelledby="decTitle">
       <div class="modal">
         <h3 id="decTitle">Decline to sign</h3>
-        <p class="muted">Tell <apex:outputText value="{!senderName}"/> why you're declining. The document will be voided for all signers.</p>
+        <p class="muted">Tell<apex:outputText value="{!' ' & senderName}"/> why you're declining. The document will be voided for all signers.</p>
         <apex:inputTextarea value="{!declineReason}" id="declineReason" html-maxlength="2000"/>
         <div class="row"><button type="button" class="btn light" id="declineCancel">Cancel</button><apex:commandButton action="{!decline}" value="Decline" styleClass="btn danger" id="declineBtn"/></div>
       </div>
